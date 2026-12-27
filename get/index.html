@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Reward</title>
+<meta name="description" content="Picture stories, daily missions and rewards for children.">
+<meta property="og:title" content="Mini Reward"><meta property="og:description" content="Picture stories, daily missions and rewards for children."><meta property="og:image" content="https://ahbuidv.github.io/minifamily/get/kids.jpg"><meta property="og:url" content="https://ahbuidv.github.io/minifamily/get/">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F7B73C;color:#3B2414;font-family:"Arial Rounded MT Bold","SF Pro Rounded","Nunito","PingFang SC","PingFang TC","Microsoft YaHei",Arial,sans-serif}
+main{width:100%;max-width:520px;background:#FFFBEF;border:5px solid #774D22;border-radius:34px;padding:30px 26px 34px;text-align:center}
+.top{display:flex;align-items:center;justify-content:center;gap:16px}
+.top img{width:76px;height:76px;border-radius:18px}
+h1{margin:0;font-size:38px;line-height:1.1}
+.kids{display:block;width:100%;border-radius:20px;margin:22px 0 4px}
+.line{font-size:24px;margin:18px 0 6px;font-weight:700}
+.line,.sub{text-wrap:balance}
+.sub{font-size:18px;line-height:1.5;margin:0 0 22px}
+a.b{display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;margin-top:14px;border-radius:20px;background:#1B2350;color:#fff;text-decoration:none;font-size:23px;font-weight:700}
+a.b svg{width:26px;height:26px;flex:none}
+a.b:focus-visible{outline:4px solid #774D22;outline-offset:3px}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<div class="top"><img src="icon.png" alt=""><h1>Mini Reward</h1></div>
+<img class="kids" src="kids.jpg" alt="">
+<p class="line" id="line">Come try it with your kids</p>
+<p class="sub" id="sub">Picture stories, daily missions and rewards for children.</p>
+<a class="b" id="ios" href="https://apps.apple.com/app/id6804911925"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>iPhone - App Store</span></a>
+<a class="b" id="android" href="https://play.google.com/store/apps/details?id=com.ahbuidv.adaustar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Android - Google Play</span></a>
+</main>
+<script>
+var T={
+zh:['和小朋友们一起来试试看吧','图片故事、每天的任务和奖励。'],
+zt:['和小朋友們一起來試試看吧','圖片故事、每天的任務和獎勵。'],
+ms:['Jom cuba bersama anak-anak','Cerita bergambar, misi harian dan ganjaran untuk anak-anak.'],
+id:['Yuk, coba bersama anak-anak','Cerita bergambar, misi harian, dan hadiah untuk anak-anak.']};
+function phone(ua,touch){if(/android/i.test(ua))return 'android';if(/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&touch>1))return 'ios';return ''}
+function lang(l){l=(l||'').toLowerCase();if(/^zh/.test(l))return /tw|hk|mo|hant/.test(l)?'zt':'zh';if(/^ms/.test(l))return 'ms';if(/^(id|in)\b/.test(l))return 'id';return ''}
+var L=lang(navigator.language);
+if(T[L]){document.getElementById('line').textContent=T[L][0];document.getElementById('sub').textContent=T[L][1];document.documentElement.lang={zh:'zh-Hans',zt:'zh-Hant',ms:'ms',id:'id'}[L]}
+var p=phone(navigator.userAgent,navigator.maxTouchPoints||0);
+if(p){document.getElementById(p==='ios'?'android':'ios').hidden=true;location.replace(document.getElementById(p).href)}
+</script></body></html>
